@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}
+BlogPost App
+{% endblock %}
+
+{% block content %}
+<h1 class = "text-center mt-4">
+    Hello this is a blogpost app.
+</h1>
+
+<a class='btn btn-primary mb-4' href=" {% url "blog_create" %} ">Create blog</a>
+<div class="container row gap-3">
+
+    {% for blog in blogs %}
+
+    <div class="card mb-3" style="max-width: 540px; padding-top: 4px; padding-bottom: 4px;">
+        <div class="row g-0">
+            <div class="col-md-4" style="height: 100%; overflow: hidden; display: flex; align-items: center; ">
+            <img src="{{blog.image.url}}" class="img-fluid rounded-start " alt="...">
+            </div>
+            <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">{{blog.title}}</h5>
+                <p class="card-text">T{{blog.text}}</p>
+                <p class="card-text"><small class="text-body-secondary">
+                    Created at: {{blog.createdAt}} 
+                    <br>
+                    Updated at: {{blog.updatedAt}}
+                </small></p>
+            </div>
+            </div>
+        </div>
+            {% if blog.user == user %}
+            <a href="{% url "blog_edit" blog.id %}" class="btn btn-primary" style="margin: 5px;">EDIT</a>
+            <a href="{% url "blog_delete" blog.id %}" class="btn btn-danger">DELETE</a>
+            {% endif %}
+    </div>
+
+    {% endfor %}
+
+    </div>
+
+
+
+{% endblock %}

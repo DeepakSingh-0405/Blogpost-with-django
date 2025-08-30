@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}
+BlogPost App
+{% endblock %}
+
+{% block content %}
+<h1 class = "text-center mt-4">
+    Hello this is a blogpost app.
+</h1>
+<h2>
+    {% if form.instance.pk %}
+    Edit Blog
+    {% else %}
+    Create Blog
+    {% endif %}
+</h2>
+
+<form method= "post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button class="btn btn-primary" type= "submit">submit</button>
+    <a href="{% url "blog_list" %}" class=" btn btn-primary ">back</a>
+</form>
+
+{% endblock %}
